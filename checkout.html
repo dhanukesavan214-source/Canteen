@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Checkout | SmartCanteen</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<nav>
+
+<h1>🍴 SmartCanteen</h1>
+
+<a href="cart.html">
+← Back to Cart
+</a>
+
+</nav>
+
+</header>
+
+
+<main class="page">
+
+
+<div class="checkout-box">
+
+<h2>Complete Your Order</h2>
+
+
+<form id="orderForm">
+
+
+<label>
+Student Name
+</label>
+
+<input
+type="text"
+id="studentName"
+placeholder="Enter your name"
+required>
+
+
+<label>
+Register Number
+</label>
+
+<input
+type="text"
+id="registerNumber"
+placeholder="Enter register number"
+required>
+
+
+<label>
+Pickup Time
+</label>
+
+<input
+type="time"
+id="pickupTime"
+required>
+
+
+<div id="checkoutItems">
+</div>
+
+
+<h3>
+Total:
+₹<span id="checkoutTotal">0</span>
+</h3>
+
+
+<button
+type="submit"
+class="main-button">
+
+Place Pre-Order
+
+</button>
+
+
+</form>
+
+</div>
+
+</main>
+
+
+<script type="module"
+src="script.js"></script>
+
+</body>
+
+</html>
