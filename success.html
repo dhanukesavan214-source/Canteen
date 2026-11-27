@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Order Confirmed</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="success-page">
+
+
+<div class="success-card">
+
+<div class="success-icon">
+✓
+</div>
+
+
+<h1>
+Order Confirmed!
+</h1>
+
+
+<p>
+Your pre-order has been placed successfully.
+</p>
+
+
+<p>
+Your Order Code
+</p>
+
+
+<div class="order-code"
+id="orderCode">
+
+SC-0000
+
+</div>
+
+
+<div id="orderDetails">
+</div>
+
+
+<div class="notice">
+
+🎫 Show this code at the
+canteen counter.
+
+</div>
+
+
+<a href="menu.html"
+class="main-button">
+
+Order More
+
+</a>
+
+</div>
+
+</div>
+
+
+<script>
+
+const order =
+JSON.parse(
+localStorage.getItem("lastOrder")
+);
+
+
+if (order) {
+
+document.getElementById(
+"orderCode"
+).textContent =
+order.code;
+
+
+document.getElementById(
+"orderDetails"
+).innerHTML = `
+
+<p>
+<strong>Name:</strong>
+${order.studentName}
+</p>
+
+<p>
+<strong>Register:</strong>
+${order.registerNumber}
+</p>
+
+<p>
+<strong>Pickup:</strong>
+${order.pickupTime}
+</p>
+
+<p>
+<strong>Total:</strong>
+₹${order.total}
+</p>
+
+<p>
+<strong>Status:</strong>
+<span class="available">
+Confirmed
+</span>
+</p>
+
+`;
+
+}
+
+</script>
+
+
+</body>
+
+</html>
