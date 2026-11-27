@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Canteen</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <h1>🍴 Smart Canteen</h1>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#order">Pre-Order</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+
+        <div class="hero-text">
+            <h2>Skip the Queue!</h2>
+
+            <p>
+                Check food availability and pre-order
+                your favourite food from our college canteen.
+            </p>
+
+            <a href="#menu" class="button">View Menu</a>
+        </div>
+
+    </section>
+
+
+    <!-- Menu Section -->
+    <section id="menu">
+
+        <h2 class="section-title">Today's Menu</h2>
+
+        <div class="menu-container">
+
+            <div class="food-card">
+                <div class="food-icon">🍚</div>
+                <h3>Veg Meals</h3>
+                <p>Fresh and tasty vegetarian meals.</p>
+                <h4>₹60</h4>
+                <span class="available">● Available</span>
+                <br><br>
+                <a href="#order" class="order-button">Pre-Order</a>
+            </div>
+
+
+            <div class="food-card">
+                <div class="food-icon">🍜</div>
+                <h3>Noodles</h3>
+                <p>Hot and delicious noodles.</p>
+                <h4>₹50</h4>
+                <span class="available">● Available</span>
+                <br><br>
+                <a href="#order" class="order-button">Pre-Order</a>
+            </div>
+
+
+            <div class="food-card">
+                <div class="food-icon">🥪</div>
+                <h3>Sandwich</h3>
+                <p>Fresh vegetable sandwich.</p>
+                <h4>₹40</h4>
+                <span class="sold-out">● Sold Out</span>
+                <br><br>
+                <button class="disabled-button">Unavailable</button>
+            </div>
+
+
+            <div class="food-card">
+                <div class="food-icon">☕</div>
+                <h3>Tea</h3>
+                <p>Hot and refreshing tea.</p>
+                <h4>₹15</h4>
+                <span class="available">● Available</span>
+                <br><br>
+                <a href="#order" class="order-button">Pre-Order</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Pre-Order Section -->
+    <section id="order" class="order-section">
+
+        <h2 class="section-title">Pre-Order Your Food</h2>
+
+        <div class="order-box">
+
+            <form>
+
+                <label>Student Name</label>
+                <input type="text" placeholder="Enter your name">
+
+                <label>Register Number</label>
+                <input type="text" placeholder="Enter register number">
+
+                <label>Select Food</label>
+                <select>
+                    <option>Veg Meals - ₹60</option>
+                    <option>Noodles - ₹50</option>
+                    <option>Tea - ₹15</option>
+                </select>
+
+                <label>Quantity</label>
+                <input type="number" min="1" value="1">
+
+                <label>Pickup Time</label>
+                <input type="time">
+
+                <button type="submit" class="submit-button">
+                    Place Pre-Order
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+
+        <h2>Contact Canteen</h2>
+
+        <p>📍 College Canteen</p>
+        <p>📞 98765 43210</p>
+        <p>🕐 Open: 8:00 AM - 4:00 PM</p>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Smart Canteen | College Canteen Pre-Order System</p>
+    </footer>
+
+</body>
+</html>
