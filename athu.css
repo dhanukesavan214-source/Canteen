@@ -1,0 +1,36 @@
+/* Extra styles for login, admin, success, toast. Add <link rel="stylesheet" href="auth.css"> after style.css */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-weight:500;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.bad{background:var(--chili)}
+.auth-card{max-width:440px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 14px 30px rgba(18,51,46,.06)}
+.auth-card h2{font-family:var(--display);font-size:1.7rem;margin-bottom:4px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:999px;padding:4px;margin:18px 0 6px}
+.tabs button{border:0;background:none;padding:10px;border-radius:999px;font:600 .95rem var(--body);cursor:pointer;color:var(--ink-soft)}
+.tabs button.active{background:var(--ink);color:#fff}
+.auth-card form .main-button{width:100%;margin-top:22px}
+.link-btn{background:none;border:0;color:var(--leaf);font:600 .9rem var(--body);cursor:pointer;margin-top:12px;text-decoration:underline}
+.auth-msg{margin-top:14px;color:var(--chili);font-weight:500;min-height:1.4em}
+.auth-msg.ok{color:var(--leaf)}
+[hidden]{display:none!important}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:34px;height:34px;padding:0!important;border-radius:50%!important;font-size:1.1rem!important}
+.cart-total{background:transparent!important;border:0!important;padding:8px 4px!important}
+.cart-total h3{font-family:var(--display);font-size:1.5rem}
+.success-box{max-width:460px;margin:0 auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px 30px}
+.success-box .check{font-size:3rem}
+.success-box h2{font-family:var(--display);font-size:1.8rem;margin:8px 0}
+.success-box .code{font-family:var(--display);font-size:3rem;font-weight:800;background:#fff4d6;border-radius:16px;padding:12px;margin:18px 0}
+.success-box .main-button{margin-top:10px}
+.stats{display:flex;gap:16px;margin:10px 0 26px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 22px}
+.stats strong{display:block;font:800 1.8rem var(--display)}
+.order-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px}
+.order-card header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:var(--display);font-size:1.2rem}
+.order-card p{color:var(--ink-soft);margin-bottom:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{border:1.5px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font:600 .88rem var(--body);cursor:pointer}
+.actions button:hover:not(:disabled){border-color:var(--leaf);color:var(--leaf)}
+.actions button:disabled{background:var(--ink);color:#fff;border-color:var(--ink);cursor:default}
+.badge{font:600 .8rem var(--body);padding:4px 12px;border-radius:999px}
+.badge.Pending{background:#fff4d6;color:#8a5d00}.badge.Preparing{background:#e1ecff;color:#1d4fa3}
+.badge.Ready{background:#dcf5e8;color:var(--leaf)}.badge.Collected{background:#e8eeea;color:var(--ink-soft)}
+.empty{text-align:center;color:var(--ink-soft);padding:40px 0}
