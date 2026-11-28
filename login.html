@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | SmartCanteen</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<header>
+<nav>
+<h1>🍴 SmartCanteen</h1>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="cart.html">Cart 🛒</a>
+</div>
+</nav>
+</header>
+<main class="page">
+<div class="auth-card">
+<h2>Welcome back</h2>
+<p class="subtitle" style="margin-bottom:0">Log in to place and track your orders.</p>
+<div class="tabs"><button class="active" data-tab="login" type="button">Login</button><button data-tab="register" type="button">Register</button></div>
+<form id="loginForm">
+<label for="loginEmail">Email</label>
+<input type="email" id="loginEmail" autocomplete="email" required>
+<label for="loginPassword">Password</label>
+<input type="password" id="loginPassword" autocomplete="current-password" required>
+<button type="submit" class="main-button">Log in</button>
+<button type="button" class="link-btn" id="resetBtn">Forgot password?</button>
+</form>
+<form id="registerForm" hidden>
+<label for="regName">Full name</label>
+<input type="text" id="regName" autocomplete="name" required>
+<label for="regEmail">Email</label>
+<input type="email" id="regEmail" autocomplete="email" required>
+<label for="regPassword">Password (6+ characters)</label>
+<input type="password" id="regPassword" minlength="6" autocomplete="new-password" required>
+<button type="submit" class="main-button">Create account</button>
+</form>
+<p id="authMsg" class="auth-msg" role="alert"></p>
+</div>
+</main>
+<footer><p>© 2026 SmartCanteen</p></footer>
+<script type="module" src="script.js"></script>
+</body>
+</html>
