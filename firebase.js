@@ -1,54 +1,20 @@
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-
-import {
-    getFirestore,
-    collection,
-    addDoc,
-    getDocs,
-    query,
-    orderBy,
-    updateDoc,
-    doc,
-    serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+// 1) Paste YOUR config from Firebase Console > Project settings > Your apps > Web app
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-
-    apiKey: "YOUR_API_KEY",
-
-    authDomain:
-        "YOUR_PROJECT.firebaseapp.com",
-
-    projectId:
-        "YOUR_PROJECT_ID",
-
-    storageBucket:
-        "YOUR_PROJECT.firebasestorage.app",
-
-    messagingSenderId:
-        "YOUR_SENDER_ID",
-
-    appId:
-        "YOUR_APP_ID"
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_SENDER_ID",
+  appId: "PASTE_APP_ID"
 };
 
+// 2) Email of the canteen admin (register this account first on login.html)
+export const ADMIN_EMAILS = ["admin@example.com"];
 
-const app = initializeApp(firebaseConfig);
-
-const db = getFirestore(app);
-
-
-export {
-    db,
-    collection,
-    addDoc,
-    getDocs,
-    query,
-    orderBy,
-    updateDoc,
-    doc,
-    serverTimestamp
-};
+export const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
