@@ -1,7 +1,7 @@
 import { auth, db, ADMIN_EMAILS } from "./firebase.js";
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
   updateProfile, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { collection, addDoc, query, orderBy, onSnapshot, doc, updateDoc, serverTimestamp }
+import { collection, addDoc, setDoc, query, orderBy, onSnapshot, doc, updateDoc, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = s => document.querySelector(s);
@@ -154,8 +154,14 @@ if (loginForm) {
     "auth/email-already-in-use": "This email is already registered. Try logging in.",
     "auth/weak-password": "Password must be at least 6 characters.",
     "auth/too-many-requests": "Too many attempts. Wait a minute and try again.",
-    "auth/network-request-failed": "No internet connection."
-  }[c] || "Something went wrong. Please try again.");
+    "auth/network-request-failed": "No internet connection.",
+    "auth/invalid-api-key": "Firebase config is wrong. Paste your real keys in firebase.js.",
+    "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "Firebase config is wrong. Paste your real keys in firebase.js.",
+    "auth/operation-not-allowed": "Email/Password sign-in is not enabled in Firebase Authentication.",
+    "auth/unauthorized-domain": "Add this website's domain under Firebase Authentication > Settings > Authorized domains.",
+    "auth/configuration-not-found": "Authentication is not set up. In Firebase, open Authentication and click Get started.",
+    "auth/user-disabled": "This account is disabled."
+  }[c] || ("Something went wrong (" + (c || "unknown error") + "). Please try again."));
 
   document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("active", x === b));
@@ -167,17 +173,24 @@ if (loginForm) {
   loginForm.addEventListener("submit", async e => {
     e.preventDefault();
     try {
-      await signInWithEmailAndPassword(auth, $("#loginEmail").value.trim(), $("#loginPassword").value);
+      const cred = await signInWithEmailAndPassword(auth, $("#loginEmail").value.trim(), $("#loginPassword").value);
+      setDoc(doc(db, "users", cred.user.uid), { email: cred.user.email, lastLogin: serverTimestamp() }, { merge: true }).catch(() => {});
       location.href = next;
-    } catch (err) { say(errText(err.code)); }
+    } catch (err) { console.error(err); say(errText(err.code)); }
   });
   regForm.addEventListener("submit", async e => {
     e.preventDefault();
     try {
       const cred = await createUserWithEmailAndPassword(auth, $("#regEmail").value.trim(), $("#regPassword").value);
       await updateProfile(cred.user, { displayName: $("#regName").value.trim() });
+      await setDoc(doc(db, "users", cred.user.uid), {
+        name: $("#regName").value.trim(),
+        email: cred.user.email,
+        role: "student",
+        createdAt: serverTimestamp()
+      });
       location.href = next;
-    } catch (err) { say(errText(err.code)); }
+    } catch (err) { console.error(err); say(errText(err.code)); }
   });
   $("#resetBtn").addEventListener("click", async () => {
     const email = $("#loginEmail").value.trim();
